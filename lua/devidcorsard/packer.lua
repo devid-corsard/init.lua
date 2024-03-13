@@ -85,4 +85,6 @@ return require('packer').startup(function(use)
     })
 
     use 'prettier/vim-prettier'
+    -- git highlits
+    use 'lewis6991/gitsigns.nvim'
 end)

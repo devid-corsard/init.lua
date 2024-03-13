@@ -4,10 +4,10 @@ lsp.on_attach(function(client, bufnr)
     lsp.default_keymaps({buffer = bufnr})
     -- lsp.buffer_autoformat()
     vim.keymap.set("n", "<leader>ga", function() vim.lsp.buf.code_action() end, opts)
-    vim.api.nvim_create_autocmd("BufWritePre", {
-        pattern = {"*.js", "*.ts", "*.tsx", "*.jsx", "*.html", "*.css", "*.json",},
-        command = "PrettierAsync",
-    })
+    -- vim.api.nvim_create_autocmd("BufWritePre", {
+    --     pattern = {"*.js", "*.ts", "*.tsx", "*.jsx", "*.html", "*.css", "*.json",},
+    --     command = "PrettierAsync",
+    -- })
 end)
 
 lsp.format_on_save({
