@@ -20,6 +20,7 @@ vim.opt.foldmethod = "indent"
 vim.opt.foldlevel = 10
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
+vim.opt.termguicolors = true
 
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
@@ -221,7 +222,13 @@ require("lazy").setup({
 			--  - settings (table): Override the default settings passed when initializing the server.
 			--        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
 			local servers = {
-				typos_lsp = {},
+				typos_lsp = {
+					init_options = {
+						-- How typos are rendered in the editor, can be one of an Error, Warning, Info or Hint.
+						-- Defaults to error.
+						diagnosticSeverity = "Warning",
+					},
+				},
 				clangd = {},
 				gopls = {},
 				rust_analyzer = {},
@@ -418,7 +425,8 @@ require("lazy").setup({
 			vim.cmd.colorscheme("tokyonight-night")
 
 			-- You can configure highlights by doing something like:
-			vim.cmd.hi("Comment gui=none")
+			vim.cmd.hi("Comment guifg=#555599")
+			-- vim.cmd.hi("@function.method.typescript guifg=#ff5555")
 
 			-- NOTE: transparency
 			vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -438,11 +446,22 @@ require("lazy").setup({
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
 		opts = {
-			-- ensure_installed = { "bash", "c", "html", "lua", "luadoc", "markdown", "vim", "vimdoc" },
+			ensure_installed = {
+				"bash",
+				"c",
+				"html",
+				"lua",
+				"luadoc",
+				"markdown",
+				"vim",
+				"vimdoc",
+				"json",
+				"go",
+			},
 			-- Autoinstall languages that are not installed
 			auto_install = true,
 			highlight = {
-				enable = false,
+				enable = true,
 				-- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
 				--  If you are experiencing weird indenting issues, add the language to
 				--  the list of additional_vim_regex_highlighting and disabled languages for indent.
