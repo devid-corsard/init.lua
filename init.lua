@@ -54,7 +54,7 @@ vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next [D]iagn
 vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 -- My colorscheme
-vim.cmd.colorscheme("ablack")
+--vim.cmd.colorscheme("ablack")
 -- NOTE: transparency
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
@@ -413,6 +413,12 @@ require("lazy").setup({
 					{ name = "buffer", keyword_length = 3 },
 				},
 			})
+		end,
+	},
+	{
+		"blazkowolf/gruber-darker.nvim",
+		init = function()
+			vim.cmd.colorscheme("gruber-darker")
 		end,
 	},
 
