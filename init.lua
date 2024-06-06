@@ -81,6 +81,12 @@ require("lazy").setup({
 		config = function()
 			local mark = require("harpoon.mark")
 			local ui = require("harpoon.ui")
+			require("harpoon").setup({
+				menu = {
+					width = vim.api.nvim_win_get_width(0) - 10,
+					height = vim.api.nvim_win_get_height(0) - 10,
+				},
+			})
 
 			vim.keymap.set("n", "<leader>a", mark.add_file)
 			vim.keymap.set("n", "<leader>h", ui.toggle_quick_menu)
@@ -233,7 +239,12 @@ require("lazy").setup({
 						diagnosticSeverity = "Warning",
 					},
 				},
-				clangd = {},
+				clangd = {
+					cmd = {
+						"clangd",
+						"--offset-encoding=utf-16",
+					},
+				},
 				gopls = {},
 				rust_analyzer = {},
 				-- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
@@ -419,6 +430,8 @@ require("lazy").setup({
 		"blazkowolf/gruber-darker.nvim",
 		init = function()
 			vim.cmd.colorscheme("gruber-darker")
+			vim.cmd.hi("@comment.documentation.typescript guifg=#C38F4B")
+			vim.cmd.hi("GruberDarkerNiagara guifg=#BDC8E3")
 		end,
 	},
 
@@ -455,7 +468,12 @@ require("lazy").setup({
 		"folke/todo-comments.nvim",
 		event = "VimEnter",
 		dependencies = { "nvim-lua/plenary.nvim" },
-		opts = { signs = false },
+		opts = {
+			signs = false,
+			highlight = {
+				multiline = false,
+			},
+		},
 	},
 
 	{ -- Highlight, edit, and navigate code
