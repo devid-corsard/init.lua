@@ -22,7 +22,7 @@ vim.opt.foldlevel = 10
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.termguicolors = true
-vim.opt.wrap = false
+vim.opt.wrap = true
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
@@ -297,6 +297,10 @@ require("lazy").setup({
 						require("lspconfig")[server_name].setup(server)
 					end,
 				},
+			})
+			vim.diagnostic.config({
+				virtual_text = false,
+				underline = false,
 			})
 		end,
 	},
